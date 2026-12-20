@@ -83,7 +83,7 @@ h1 {
 
 p{
     display: flex;
-    color: white;
+    color: #050505;
 }
 
 @keyframes appear {
