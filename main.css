@@ -82,8 +82,17 @@ h1 {
 }
 
 p{
-    display: flex;
-    color: #050505;
+     position: absolute;
+    top: 20px;
+    right: 20px;
+
+    max-width: 300px;
+    width: calc(100% - 40px);
+
+    color: #0a0a0aab;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: right;
 }
 
 @keyframes appear {
@@ -124,4 +133,40 @@ p{
     h1 {
         font-size: 25px;
     }
+     p {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 25px;
+
+        text-align: center;
+        font-size: 12px;
+    }
+}
+
+#messageBtn {
+    background: transparent;
+    border: none;
+    color: #0a0a0aab;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+#popup {
+     display: none;
+    color: #0a0a0aab;
+    background: transparent;
+    font-size: 13px;
+    margin-top: 10px;
+    max-width: 300px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#popup.show {
+    display: block;
 }
