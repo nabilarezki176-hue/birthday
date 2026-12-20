@@ -44,3 +44,10 @@ languages.forEach((text, index) => {
     greeting.style.animationDelay = `${index * 0.08}s`;
     wishesArea.appendChild(greeting);
 });
+
+const messageBtn = document.getElementById("messageBtn");
+const popup = document.getElementById("popup");
+
+messageBtn.addEventListener("click", () => {
+    popup.classList.toggle("show");
+});
