@@ -81,6 +81,11 @@ h1 {
     text-shadow: 0 0 8px #007bff;
 }
 
+p{
+    display: flex;
+    color: black;
+}
+
 @keyframes appear {
     from  {
         opacity: 0;
