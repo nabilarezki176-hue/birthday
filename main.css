@@ -133,40 +133,140 @@ p{
     h1 {
         font-size: 25px;
     }
-     p {
+    .message-box3,
+    .message-box4,
+    .message-box5 {
         position: relative;
         top: auto;
+        bottom: auto;
+        left: auto;
         right: auto;
+        transform: none;
+        margin: 25px auto;
+        width: min(300px, calc(100vw - 32px));
+    }
+     .side-messages {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+    }
 
+    .side-messages .message-box {
+        width: calc(50% - 5px);
+        min-width: 0;
+    }
+
+    .side-messages .popup {
         width: 100%;
-        max-width: 300px;
-        margin-bottom: 25px;
-
-        text-align: center;
-        font-size: 12px;
+        overflow-wrap: anywhere;
+        font-size: 11px;
     }
 }
 
-#messageBtn {
+
+
+
+/* General buttons */
+.message-btn {
     background: transparent;
     border: none;
-    color: #0a0a0aab;
     cursor: pointer;
     font-size: 12px;
-    margin-top: 15px;
+    color: #8e8888;
 }
 
-#popup {
-     display: none;
-    color: white;
-    background: transparent;
-    font-size: 13px;
-    margin-top: 10px;
+/* General popup */
+/* Container for buttons 3 and 4 */
+.side-messages {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* Message boxes */
+.side-messages .message-box {
+    position: relative;
+    width: min(300px, 45%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    width: 100%;
     max-width: 300px;
+    overflow-wrap: anywhere;
+    color: white;
+    font-size: 13px;
     text-align: center;
     line-height: 1.8;
+    margin-top: 12px;
 }
 
-#popup.show {
+.popup.show {
     display: block;
+}
+
+
+/* General container */
+.message-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Button 1 - Bottom */
+.message-box1 {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-top: 30px;
+    align-self: center;
+}
+
+/* Button 2 - Top */
+.message-box2 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+
+/* Button 5 - Middle */
+.message-box5 {
+    position: relative;
+    margin-top: 40px;
+    align-self: flex-start;
+}
+
+.message-btn1{
+    color: #504e4e;
+}
+
+.message-btn2{
+    color: #141313c2;
+}
+
+.message-btn3{
+    color: #1818187d;
+}
+
+.message-btn4{
+    color: #1717177d;
+}
+
+.message-btn5{
+    color: #15151591;
 }

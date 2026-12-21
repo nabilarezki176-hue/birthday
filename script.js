@@ -45,9 +45,22 @@ languages.forEach((text, index) => {
     wishesArea.appendChild(greeting);
 });
 
-const messageBtn = document.getElementById("messageBtn");
-const popup = document.getElementById("popup");
 
-messageBtn.addEventListener("click", () => {
-    popup.classList.toggle("show");
+const buttons = document.querySelectorAll(".message-btn");
+
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const popupId = button.dataset.popup;
+        const popup = document.getElementById(popupId);
+
+        popup.classList.toggle("show");
+    });
+});
+window.addEventListener("load", () => {
+    alert(`Happy Birthday! 🎂💗
+           I made a little game just for you!
+           There are five hidden buttons waiting to be discovered. Each button will lead you to the next one, and each one will be a little harder to find than the last.
+           You can search wherever you want, click anything that catches your attention, and explore as much as you like.
+           The most important thing is to find them all!
+           Good luck, and enjoy the little surprise I made for you. 🫂💕`);
 });
