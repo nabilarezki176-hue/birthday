@@ -9,61 +9,98 @@
 </head>
 <body>
 
-    <div class="message-box message-box2">
-        <button id="messageBtn2" class="message-btn message-btn2" data-popup="popup2">click it that is the second button</button>
-        <div id="popup2" class="popup popup2">
-            "I wish you all the best on your birthday. 
-            I hope you achieve everything you wish for, 
-            and you will always find me by your side🫂💗."<br>
-            the third button is in 👇👈
-        </div>
-    </div>
-
-    <!-- ================================================= -->
-
-    <h1>HAPPY BIRTHDAY</h1>
-
-    <div class="candles" id="candles"></div>
-
-    <div class="side-messages">
-        <div class="message-box message-box3">
-            <button id="messageBtn3" class="message-btn message-btn3" data-popup="popup3">click it that is the third button</button>
-            <div id="popup3" class="popup popup3">
-                "I will always be by your side, and I will stay with you forever🫂💗. 
-                You are the most beautiful person in my life🫶."<br>
-                the fourth button is in 👉
+    <main id="mainContent" class="main-content">
+        <div class="message-box message-box2">
+            <button id="messageBtn2" class="message-btn message-btn2" data-popup="popup2">
+                click it that is the second button
+            </button>
+            <div id="popup2" class="popup popup2">
+                Unforgettable days and countless memories... Every second spent with you becomes a precious memory engraved in my mind, one that I never want to forget. Every little moment, every laugh, and every conversation means so much to me.
+                If I could keep one thing forever, it would be all the beautiful moments we've shared.
+                You are the love of my life, and I wish to create countless more memories with you. ❤️🌹<br>
+                the third button is in 👇👈
             </div>
         </div>
-        <!-- ================================================= -->
-        <div class="message-box message-box4">
-            <button id="messageBtn4" class="message-btn message-btn4" data-popup="popup4">click it that is the fourth button</button>
-            <div id="popup4" class="popup popup4">
-                "I want to tell you something,
-                although I don't know if you'll believe me or not:
-                I love you more than you could ever imagine💕,
-                I'll always be by your side🫂🫶,
-                and I hope you feel the same way about me💕."<br>
-                the fifth button is in 👇
+
+        <h1>HAPPY BIRTHDAY</h1>
+        <div class="candles" id="candles"></div>
+
+        <div class="side-messages">
+            <div class="message-box message-box3">
+                <button id="messageBtn3" class="message-btn message-btn3" data-popup="popup3">
+                    click it that is the third button
+                </button>
+                <div id="popup3" class="popup popup3">
+                    Ever since I met you, there has been one thing I've never told you: I would give up everything I have for you, because you mean that much to me. Your happiness means the world to me, and I want to be there for you through every moment of life.
+                    I don't know if words will ever be enough to express how much I love you, but I hope you can feel it in everything I do.
+                    I love you more than words could ever describe, my love. ❤️🌹<br>
+                    the fourth button is in 👉
+                </div>
+            </div>
+
+            <div class="message-box message-box4">
+                <button id="messageBtn4" class="message-btn message-btn4" data-popup="popup4">
+                    click it that is the fourth button
+                </button>
+                <div id="popup4" class="popup popup4">
+                    On this special day, I truly wish for you to achieve everything your heart desires and to fulfill every dream you've ever had. I hope happiness follows you wherever you go, and that your days are always filled with beautiful moments and endless reasons to smile.
+                    You deserve all the wonderful things this life has to offer, my love. May you always be happy, because your happiness means so much to me. ❤️🌷<br>
+                    the fifth button is in 👇
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="wishes" id="wishes"></div>
-    <!-- ================================================= -->
-    <div class="message-box message-box1">
-        <button id="messageBtn1" class="message-btn message-btn1" data-popup="popup1">click it that is the first button</button>
-        <div id="popup1" class="popup popup1">
-            happy birthday my best person 💕💗 <br>
-            the second button is ☝️
-        </div>
-    </div>
+        <div class="wishes" id="wishes"></div>
 
-    <div class="message-box message-box5">
-        <button id="messageBtn5" class="message-btn message-btn5" data-popup="popup5">click it that is the fifth button</button>
-        <div id="popup5" class="popup popup5">
-            i love you 💕💗
+        <div class="message-box message-box1">
+            <button id="messageBtn1" class="message-btn message-btn1" data-popup="popup1">
+                click it that is the first button
+            </button>
+            <div id="popup1" class="popup popup1">
+                You are truly not just an ordinary person in my life; you are my whole world. We haven't known each other for many years, but it feels as though my heart has known you forever. You have become the person I love most in my life.
+                And today, I wish with all my heart that you will always be by my side, through the good times and the bad. Because I will always carry my love for you in my heart.
+                So please, don't ever be afraid. ❤️<br>
+                the second button is ☝️
+            </div>
         </div>
-    </div>
+
+        <!-- The fifth button stays hidden until button 4 is opened. -->
+        <div class="message-box message-box5 is-hidden" id="fifthButtonBox">
+            <button id="messageBtn5" class="message-btn message-btn5">
+                click it that is the fifth button
+            </button>
+        </div>
+
+        <div class="hint-area">
+            <button id="hintButton" class="hint-button" type="button">HINT</button>
+            <p id="hintText" class="hint-text" aria-live="polite"></p>
+        </div>
+    </main>
+
+    <!-- This replaces the whole birthday page after the fifth button is clicked. -->
+    <section id="finalScreen" class="final-screen" aria-hidden="true">
+        <article class="letter">
+            <div class="letter-decoration">✦</div>
+            <h2>One last thing...</h2>
+            <div class="letter-message">
+                <p>Finally, you've found the most important and special message. ❤️</p>
+
+                <p>I want to tell you a little secret...</p>
+
+                <p>Despite the fact that I never really liked the idea of being in a relationship, I chose to be with you because I truly love you and adore you. Believe me, I genuinely mean it when I say that I'll always be by your side, through the good times and the bad, because my love for you is real.</p>
+
+                <p>And from the bottom of my heart, I sincerely pray that one day, God will make you my future wife. I hope that one day we'll look back at these moments and smile, knowing that they were just the beginning of our story. 💍❤️</p>
+
+                <p>I know this little gift could never express the depth of my love for you, and it will never be enough to show you just how much you mean to me. But this is what I could create for you, with all the love I have in my heart.</p>
+
+                <p>I love you, more than words could ever explain.</p>
+
+                <p class="letter-signature">Forever yours,<br>NBL ❤️</p>
+            </div>
+            <div class="letter-decoration letter-heart">♡</div>
+        </article>
+    </section>
+
     <script src="script.js"></script>
 </body>
 </html>

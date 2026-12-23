@@ -20,6 +20,13 @@ body {
     -ms-user-select: none;
 }
 
+.main-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 h1 {
     color: #00d9ff;
     text-shadow: 0 0 15px #008cff;
@@ -85,123 +92,77 @@ h1 {
     text-shadow: 0 0 8px #007bff;
 }
 
-p{
-     position: absolute;
-    top: 20px;
-    right: 20px;
-
-    max-width: 300px;
-    width: calc(100% - 40px);
-
-    color: #0a0a0aab;
-    font-size: 13px;
-    line-height: 1.8;
-    text-align: right;
-}
-
 @keyframes appear {
-    from  {
+    from {
         opacity: 0;
         transform: translateY(10px);
     }
-     to {
-            opacity: 1;
-            transform:translateY(0) ;
-    }    
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes flicker {
     from {
         transform: scale(1) rotate(-2deg);
         opacity: 1;
-        
     }
     to {
-            transform: scale(1.08) rotate(2deg);
-            opacity: 1;
+        transform: scale(1.08) rotate(2deg);
+        opacity: 1;
     }
 }
 
 @keyframes glow {
-    from {box-shadow: 0 0 5px #05f;}
-    to {box-shadow: 0 0 18px #58dfff;}
+    from { box-shadow: 0 0 5px #05f; }
+    to { box-shadow: 0 0 18px #58dfff; }
 }
 
-@media (max-width: 500px){
-    .candles {
-        gap: 17px;
-    }
-    .wishes {
-        font-size: 13px;
-    }
-    h1 {
-        font-size: 25px;
-    }
-    .message-box3,
-    .message-box4,
-    .message-box5 {
-        position: relative;
-        top: auto;
-        bottom: auto;
-        left: auto;
-        right: auto;
-        transform: none;
-        margin: 25px auto;
-        width: min(300px, calc(100vw - 32px));
-    }
-     .side-messages {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 10px;
-    }
-
-    .side-messages .message-box {
-        width: calc(50% - 5px);
-        min-width: 0;
-    }
-
-    .side-messages .popup {
-        width: 100%;
-        overflow-wrap: anywhere;
-        font-size: 11px;
-    }
+/* Buttons and message boxes */
+.message-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
 }
 
-
-
-
-/* General buttons */
 .message-btn {
     background: transparent;
     border: none;
     cursor: pointer;
     font-size: 12px;
     color: #8e8888;
+    transition: color 0.5s ease, text-shadow 0.5s ease, transform 0.3s ease;
 }
 
-/* General popup */
-/* Container for buttons 3 and 4 */
-.side-messages {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 30px;
-    width: 100%;
-    max-width: 1200px;
-    margin: 30px auto;
+.message-btn1 {
+    color: #504e4e;
 }
 
-/* Message boxes */
-.side-messages .message-box {
-    position: relative;
-    width: min(300px, 45%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.message-btn2 {
+    color: #141313c2;
 }
 
-/* Popup */
+.message-btn3 {
+    color: #1818187d;
+}
+
+.message-btn4 {
+    color: #1717177d;
+}
+
+.message-btn5 {
+    color: #15151591;
+}
+
+.message-btn.hint-highlight {
+    color: #d9f7ff;
+    text-shadow: 0 0 7px #00d9ff, 0 0 15px #008cff;
+    transform: scale(1.08);
+}
+
 .popup {
     display: none;
     width: 100%;
@@ -218,59 +179,240 @@ p{
     display: block;
 }
 
-
-/* General container */
-.message-box {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-}
-
-/* Button 1 - Bottom */
 .message-box1 {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
     margin-top: 30px;
     align-self: center;
 }
 
-/* Button 2 - Top */
 .message-box2 {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     margin-bottom: 20px;
 }
 
+.side-messages {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
 
-/* Button 5 - Middle */
-.message-box5 {
+.side-messages .message-box {
     position: relative;
+    width: min(300px, 45%);
+}
+
+.message-box5 {
     margin-top: 40px;
     align-self: flex-start;
 }
 
-.message-btn1{
-    color: #504e4e;
+.is-hidden {
+    display: none !important;
 }
 
-.message-btn2{
-    color: #141313c2;
+/* One-use hint */
+.hint-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
 }
 
-.message-btn3{
-    color: #1818187d;
+.hint-button {
+    padding: 8px 18px;
+    border: 1px solid #276c89;
+    border-radius: 20px;
+    background: transparent;
+    color: #54dfff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #007bff33;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.message-btn4{
-    color: #1717177d;
+.hint-button:hover {
+    background: #063047;
+    box-shadow: 0 0 14px #008cff88;
 }
 
-.message-btn5{
-    color: #15151591;
+.hint-text {
+    min-height: 20px;
+    max-width: 300px;
+    color: #8edfff;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Final letter scene */
+.final-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow-y: auto;
+    background: #000;
+    padding: 35px 16px;
+    align-items: center;
+    justify-content: center;
+}
+
+.final-screen.show {
+    display: flex;
+    animation: screenFade 1s ease both;
+}
+
+.letter {
+    width: min(680px, 100%);
+    margin: auto;
+    padding: clamp(25px, 6vw, 58px);
+    background: #fffdf7;
+    color: #28231f;
+    border: 1px solid #e7dfd0;
+    box-shadow: 0 12px 50px #ffffff18;
+    text-align: center;
+    animation: letterAppear 1.2s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.letter-decoration {
+    color: #b58b55;
+    font-size: 25px;
+    margin-bottom: 14px;
+}
+
+.letter h2 {
+    color: #30251f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.letter-message {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.letter-message p {
+    margin-bottom: 19px;
+    opacity: 0;
+    animation: letterText 0.8s ease forwards;
+}
+
+.letter-message p:nth-child(1) { animation-delay: 0.5s; }
+.letter-message p:nth-child(2) { animation-delay: 1.1s; }
+.letter-message p:nth-child(3) { animation-delay: 1.7s; }
+.letter-message p:nth-child(4) { animation-delay: 2.3s; }
+.letter-message p:nth-child(5) { animation-delay: 2.9s; }
+.letter-message p:nth-child(6) { animation-delay: 3.5s; }
+.letter-message p:nth-child(7) { animation-delay: 4.1s; }
+
+.letter-message .letter-signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 28px;
+}
+
+.letter-heart {
+    margin: 22px 0 0;
+    color: #b56a85;
+    font-size: 32px;
+}
+
+@keyframes screenFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes letterText {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .candles {
+        gap: 17px;
+    }
+
+    .wishes {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .side-messages {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .side-messages .message-box {
+        width: calc(50% - 5px);
+        min-width: 0;
+    }
+
+    .side-messages .popup {
+        width: 100%;
+        overflow-wrap: anywhere;
+        font-size: 11px;
+    }
+
+    .message-btn {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .final-screen {
+        align-items: flex-start;
+        padding: 18px 10px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .letter-message {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
